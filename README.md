@@ -1,3 +1,30 @@
+Setup:
+```
+conda create -n vidmap_all python=3.10 -y
+conda activate vidmap_all
+git submodule update --init --recursive
+
+cd ../colmap
+export colmap_DIR=$HOME/colmap/install/share/colmap
+export CMAKE_PREFIX_PATH=$HOME/colmap/install:$CMAKE_PREFIX_PATH
+export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$HOME/colmap/install/thirdparty:$HOME/colmap/install/lib:$LD_LIBRARY_PATH
+python -m pip install .
+
+cd ../vidmap
+python -m pip install pybind11-stubgen
+python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -U xformers --index-url https://download.pytorch.org/whl/cu128
+pip install -e .
+export LD_LIBRARY_PATH=$CONDA_PREFIX/lib/python3.10/site-packages/torch/lib:$LD_LIBRARY_PATH
+```
+Run demo with ETH3D dataset:
+```
+export IMG_DIR=$HOME/Documents/SLAM_Datasets/ETH3D/SLAM/large_loop_1/rgb
+export OUT_DIR=$(pwd)/output/eth3d/large_loop_1
+python -m vidmap.run --input_data $IMG_DIR --output $OUT_DIR
+python -m vidmap.visualization.html --run-dir $OUT_DIR
+```
+
 <h1 align="center">VidMap</h1>
 
 <h3 align="center">Exploiting Temporal Structure for Video-Based Structure-from-Motion</h3>

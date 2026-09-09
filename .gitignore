@@ -117,3 +117,5 @@ compile_commands.json
 .extra_ba_byte_repro*/
 *.vscode.claude/logs/
 .claude/scheduled_tasks.lock
+.vscode
+output/
