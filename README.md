@@ -6,8 +6,9 @@ git submodule update --init --recursive
 
 cd ../colmap
 export colmap_DIR=$HOME/colmap/install/share/colmap
-export CMAKE_PREFIX_PATH=$HOME/colmap/install:$CMAKE_PREFIX_PATH
-export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$HOME/colmap/install/thirdparty:$HOME/colmap/install/lib:$LD_LIBRARY_PATH
+export Ceres_DIR=$HOME/colmap/thirdparty/ceres-install/lib/cmake/Ceres
+export CMAKE_PREFIX_PATH=$HOME/colmap/thirdparty/ceres-install:$HOME/colmap/install:$CMAKE_PREFIX_PATH
+export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$HOME/colmap/thirdparty/ceres-install/lib:$HOME/colmap/install/thirdparty:$HOME/colmap/install/lib:$LD_LIBRARY_PATH
 python -m pip install .
 
 cd ../vidmap
@@ -21,7 +22,8 @@ Run demo with ETH3D dataset:
 ```
 export IMG_DIR=$HOME/Documents/SLAM_Datasets/ETH3D/SLAM/large_loop_1/rgb
 export OUT_DIR=$(pwd)/output/eth3d/large_loop_1
-python -m vidmap.run --input_data $IMG_DIR --output $OUT_DIR
+python -m vidmap.run --input_data $IMG_DIR --output $OUT_DIR \
+  mapping.mapper.gp.solver_backend.use_cuda=true mapping.mapper.ba.solver_backend.use_cuda=true
 python -m vidmap.visualization.html --run-dir $OUT_DIR
 ```
 
