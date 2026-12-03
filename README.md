@@ -26,6 +26,18 @@ python -m vidmap.run --input_data $IMG_DIR --output $OUT_DIR \
   mapping.mapper.gp.solver_backend.use_cuda=true mapping.mapper.ba.solver_backend.use_cuda=true
 python -m vidmap.visualization.html --run-dir $OUT_DIR
 ```
+For calibrated sequences, run:
+```
+python -m vidmap.run --input_data $IMG_DIR --output $OUT_DIR \
+  mapping.mapper.gp.solver_backend.use_cuda=true mapping.mapper.ba.solver_backend.use_cuda=true \
+  --frontend-conf calib/base --mapping-conf calib/base --intrinsics intrinsic.yaml
+```
+where `intrinsic.yaml` has this form:
+```
+0:
+  params: [644.4501953125, 643.939208984375, 620.5567016601562, 396.8315124511719]
+  images: all
+```
 
 <h1 align="center">VidMap</h1>
 
